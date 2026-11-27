@@ -255,14 +255,9 @@ class FixtureResolver {
 	}
 
 	private Drug firstDrugForConcept(Concept drugConcept) {
-		String key = drugConcept.getUuid();
-		Optional<Drug> cached = drugByConceptUuidCache.get(key);
-		if (cached != null) {
-			return cached.orElse(null);
-		}
-		List<Drug> drugs = Context.getConceptService().getDrugsByConcept(drugConcept);
-		Optional<Drug> resolved = (drugs == null || drugs.isEmpty()) ? Optional.empty() : Optional.of(drugs.get(0));
-		drugByConceptUuidCache.put(key, resolved);
-		return resolved.orElse(null);
+		return drugByConceptUuidCache.computeIfAbsent(drugConcept.getUuid(), key -> {
+			List<Drug> drugs = Context.getConceptService().getDrugsByConcept(drugConcept);
+			return (drugs == null || drugs.isEmpty()) ? Optional.<Drug>empty() : Optional.of(drugs.get(0));
+		}).orElse(null);
 	}
 }
