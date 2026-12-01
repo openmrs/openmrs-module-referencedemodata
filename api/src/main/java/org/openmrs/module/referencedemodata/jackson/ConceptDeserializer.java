@@ -33,10 +33,10 @@ public class ConceptDeserializer extends StdDeserializer<Concept> {
 		if (StringUtils.isBlank(uuid)) {
 			throw JsonMappingException.from(p, "Concept identifier cannot be blank");
 		}
-
+		
 		ConceptService cs = Context.getConceptService();
 		Concept concept = cs.getConceptNumericByUuid(uuid);
-
+		
 		if (concept == null) {
 			throw JsonMappingException.from(p,
 					"Numeric concept [" + uuid + "] does not exist; add it to the metadata bundle");

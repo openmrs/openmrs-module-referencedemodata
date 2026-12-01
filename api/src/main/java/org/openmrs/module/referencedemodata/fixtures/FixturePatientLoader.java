@@ -56,15 +56,15 @@ import static org.openmrs.module.referencedemodata.patient.DemoPersonGenerator.p
 public class FixturePatientLoader {
 	
 	private final DemoPatientGenerator patientGenerator;
-
+	
 	private final ObjectMapper objectMapper;
-
+	
 	private final DemoConditionGenerator conditionGenerator;
-
+	
 	private final FixtureResolver resolver;
-
+	
 	private final FixtureVisitApplier visitApplier;
-
+	
 	public FixturePatientLoader(DemoDataConceptCache conceptCache, IdentifierSourceService iss) {
 		this(conceptCache, new DemoPatientGenerator(iss),
 				new DemoConditionGenerator(),
@@ -73,7 +73,7 @@ public class FixturePatientLoader {
 				new DemoOrderGenerator(),
 				null);
 	}
-
+	
 	public FixturePatientLoader(DemoDataConceptCache conceptCache, DemoPatientGenerator patientGenerator) {
 		this(conceptCache, patientGenerator,
 				new DemoConditionGenerator(),
@@ -82,7 +82,7 @@ public class FixturePatientLoader {
 				new DemoOrderGenerator(),
 				null);
 	}
-
+	
 	FixturePatientLoader(DemoDataConceptCache conceptCache, DemoPatientGenerator patientGenerator,
 			DemoConditionGenerator conditionGenerator, DemoObsGenerator obsGenerator,
 			DemoProviderGenerator providerGenerator, DemoOrderGenerator orderGenerator,
@@ -119,19 +119,19 @@ public class FixturePatientLoader {
 		// Resolve phase — fail loudly before any DB write.
 		List<ResolvedCondition> conditions = resolver.resolveConditions(root.path("conditions"));
 		List<ResolvedVisit> visits = resolver.resolveVisits(root.path("visits"));
-
+		
 		Patient saved = transactionTemplate().execute(status -> {
 			Patient p = createPatient(patientUuid, demographics);
 			applyConditions(p, conditions);
 			visitApplier.apply(p, visits);
 			return p;
 		});
-
+		
 		log.info("Loaded fixture patient {} {} (uuid={})",
 				new Object[] { saved.getGivenName(), saved.getFamilyName(), saved.getUuid() });
 		return saved;
 	}
-
+	
 	private TransactionTemplate transactionTemplate() {
 		List<PlatformTransactionManager> managers =
 				Context.getRegisteredComponents(PlatformTransactionManager.class);

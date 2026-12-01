@@ -104,7 +104,6 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 				return;
 			}
 			
-			boolean succeeded = false;
 			try {
 				linkAdminAccountToAProviderIfNecessary();
 				setupUsersAndProvidersIfNecessary();
@@ -120,20 +119,31 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 							OpenmrsConstants.LOG_LEVEL_INFO);
 					
 					DemoDataConceptCache conceptCache = new DemoDataConceptCache();
-
+					
 					DemoPatientGenerator patientGenerator = new DemoPatientGenerator(getIdentifierSourceService());
 					List<Integer> createdPatientIds = new ArrayList<>();
-					FixturePatientLoader fixtureLoader = new FixturePatientLoader(conceptCache, patientGenerator);
-					Patient fixturePatient = fixtureLoader.loadFixture("fixtures/devan-modi.json");
-					createdPatientIds.add(fixturePatient.getPatientId());
-
+					// A fixture failure must not block the random patients, so it is logged and skipped.
+					// An existing fixture patient is not counted, because it is not created by this run.
+					try {
+						boolean fixtureExisted = Context.getPatientService()
+								.getPatientByUuid(ReferenceDemoDataConstants.DEVAN_MODI_PATIENT_UUID) != null;
+						Patient fixturePatient = new FixturePatientLoader(conceptCache, patientGenerator)
+								.loadFixture(ReferenceDemoDataConstants.DEVAN_MODI_FIXTURE_PATH);
+						if (!fixtureExisted) {
+							createdPatientIds.add(fixturePatient.getPatientId());
+						}
+					}
+					catch (Exception e) {
+						log.error("Failed to load the Devan Modi fixture; creating random patients only", e);
+					}
+					
 					int remaining = Math.max(0, patientCount - createdPatientIds.size());
 					List<Patient> randomPatients = patientGenerator.createDemoPatients(remaining);
 					for (Patient p : randomPatients) {
 						createdPatientIds.add(p.getPatientId());
 					}
 					Context.flushSession();
-
+					
 					log.info("Created {} patients", createdPatientIds.size());
 					
 					DemoProviderGenerator providerGenerator = new DemoProviderGenerator();
@@ -153,7 +163,7 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 					// FixturePatientLoader. Programs and appointments are intentionally not generated for the fixture patient.
 					for (Patient patient : randomPatients) {
 						boolean isInProgram = false;
-
+						
 						int visitCount = randomBetween(1, Math.max(Math.round(patient.getAge() / 10.5f), 1));
 						
 						Location visitLocation = patient.getPatientIdentifier().getLocation();
@@ -185,7 +195,7 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 									log.warn("Appointments module not loaded; skipping demo appointment", ex);
 								}
 							}
-
+							
 							// about 1/3 patients in their first 2 visits will be registered as part of a program
 							if (!isInProgram && i < 2) {
 								if (shouldRandomEventOccur(.33)) {
@@ -237,7 +247,7 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 							log.warn("Failed to flush session while generating demo data", e);
 						}
 					}
-
+					
 					try {
 						Context.flushSession();
 					}
@@ -247,7 +257,7 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 				}
 				finally {
 					Context.clearSession();
-
+					
 					try {
 						// Restore the value of Global Property
 						Context.getAdministrationService()
@@ -258,20 +268,17 @@ public class ReferenceDemoDataActivator extends BaseModuleActivator {
 						log.error("Failed to restore {} global property", GP_CASE_SENSITIVE_DATABASE_STRING_COMPARISON, e);
 					}
 				}
-				succeeded = true;
 			}
 			catch (Exception e) {
-				log.error("Demo data generation failed; will retry on next startup", e);
+				log.error("Exception caught while creating demo data", e);
 			}
 			finally {
 				// don't hold a reference to the IdentifierSourceService
 				iss = null;
-
-				// Only mark generation as done on the success path; otherwise retry on next startup.
-				if (succeeded) {
-					gp.setPropertyValue("0");
-					as.saveGlobalProperty(gp);
-				}
+				
+				// Set the global property to zero so that we won't create demo patients next time.
+				gp.setPropertyValue("0");
+				as.saveGlobalProperty(gp);
 			}
 		}
 		catch (Exception e) {

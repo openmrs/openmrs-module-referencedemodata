@@ -34,25 +34,25 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @Controller
 @RequestMapping(value = "/rest/" + RestConstants.VERSION_1 + "/" + ReferenceDemoDataConstants.REFERENCE_DEMO_DATA_URI)
 public class DemoDataGenerationController extends BaseRestController {
-
+	
 	private static ReferenceDemoDataActivator referenceDemoDataActivator;
-
+	
 	private static final String REFERENCE_DEMO_DATA_TASK_NAME = "Reference demo data generation task";
-
+	
 	public static final String NUMBER_OF_DEMO_PATIENTS_PARAMETER = "numberOfDemoPatients";
-
+	
 	public static final String CREATE_IF_NOT_EXISTS = "createIfNotExists";
 
 	@RequestMapping(value = ReferenceDemoDataConstants.GENERATE_DEMO_DATA_URI, method = RequestMethod.POST, produces = "application/json")
 	@ResponseBody()
 	public Map<String, Object> generateDemoData(@RequestBody Map<String, Object> body) throws Exception {
-
+		
 		Object rawNumberOfDemoPatients = body.get(NUMBER_OF_DEMO_PATIENTS_PARAMETER);
 		if (rawNumberOfDemoPatients == null) {
 			throw new BadRequestException("missing '" + NUMBER_OF_DEMO_PATIENTS_PARAMETER + "' field");
 		}
 		String numberOfDemoPatients = rawNumberOfDemoPatients.toString();
-
+		
 		int requestedCount;
 		try {
 			requestedCount = Integer.parseInt(numberOfDemoPatients);
@@ -62,7 +62,7 @@ public class DemoDataGenerationController extends BaseRestController {
 			log.warn(errorMsg, e);
 			throw new BadRequestException(errorMsg, e);
 		}
-
+		
 		TaskDefinition taskDef = Context.getSchedulerService().getTaskByName(REFERENCE_DEMO_DATA_TASK_NAME);
 		if (taskDef == null) {
 			taskDef = new TaskDefinition();
@@ -94,20 +94,20 @@ public class DemoDataGenerationController extends BaseRestController {
 				String.format("Generating Demo Data for %s more Demo Patients to top-up the count of existing patients",
 						String.valueOf(remainingNumberOfPatientsToGenerate)));
 	}
-
+	
 	public static class GenerateDemoDataTask extends AbstractTask {
-
+		
 		@Override
 		public void initialize(TaskDefinition config) {
 			super.initialize(config);
 		}
-
+		
 		@Override
 		public void execute() {
 			DemoDataGenerationController.getReferenceDemoDataActivator().started();
 		}
 	}
-
+	
 	protected static ReferenceDemoDataActivator getReferenceDemoDataActivator() {
 		if (referenceDemoDataActivator == null) {
 			referenceDemoDataActivator = new ReferenceDemoDataActivator();
@@ -118,14 +118,14 @@ public class DemoDataGenerationController extends BaseRestController {
 	protected static void setReferenceDemoDataActivator(ReferenceDemoDataActivator referenceDemoDataActivator) {
 		DemoDataGenerationController.referenceDemoDataActivator = referenceDemoDataActivator;
 	}
-
+	
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	private static class BadRequestException extends RuntimeException {
-
+		
 		BadRequestException(String message) {
 			super(message);
 		}
-
+		
 		BadRequestException(String message, Throwable cause) {
 			super(message, cause);
 		}

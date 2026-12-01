@@ -53,7 +53,7 @@
 
     <concept concept_id="100004" datatype_id="4" class_id="4" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100004AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100004" concept_id="100004" name="Bleeding gastric ulcer [149783]" locale="en"
+    <concept_name concept_name_id="100004" concept_id="100004" name="Acute Gastric Ulcer without Hemorrhage or Perforation [149783]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100004BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
     <concept_reference_term concept_reference_term_id="100004" concept_source_id="16" code="149783" creator="1"
@@ -77,7 +77,7 @@
 
     <concept concept_id="100006" datatype_id="4" class_id="4" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100006AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100006" concept_id="100006" name="H. pylori infection [117152]" locale="en"
+    <concept_name concept_name_id="100006" concept_id="100006" name="Schistosomiasis [117152]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100006BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
     <concept_reference_term concept_reference_term_id="100006" concept_source_id="16" code="117152" creator="1"
@@ -89,7 +89,7 @@
 
     <concept concept_id="100007" datatype_id="4" class_id="4" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100007AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100007" concept_id="100007" name="Peptic ulcer [139041]" locale="en"
+    <concept_name concept_name_id="100007" concept_id="100007" name="Helicobacter Pylori Gastrointestinal Tract Infection [139041]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100007BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
     <concept_reference_term concept_reference_term_id="100007" concept_source_id="16" code="139041" creator="1"
@@ -148,17 +148,6 @@
                            concept_id="100013" creator="1" date_created="2024-01-01 00:00:00.0"
                            uuid="100013DD-DDDD-DDDD-DDDD-DDDDDDDDDDDD"/>
 
-    <concept concept_id="100014" datatype_id="4" class_id="3" creator="1" is_set="0"
-             date_created="2024-01-01 00:00:00.0" retired="false" uuid="100014AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100014" concept_id="100014" name="Bismuth subsalicylate [70116]" locale="en"
-                  locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
-                  concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100014BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
-    <concept_reference_term concept_reference_term_id="100014" concept_source_id="16" code="70116" creator="1"
-                            date_created="2024-01-01 00:00:00.0" retired="false"
-                            uuid="100014CC-CCCC-CCCC-CCCC-CCCCCCCCCCCC"/>
-    <concept_reference_map concept_map_id="100014" concept_reference_term_id="100014" concept_map_type_id="2"
-                           concept_id="100014" creator="1" date_created="2024-01-01 00:00:00.0"
-                           uuid="100014DD-DDDD-DDDD-DDDD-DDDDDDDDDDDD"/>
 
     <concept concept_id="100015" datatype_id="4" class_id="3" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100015AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
@@ -186,7 +175,7 @@
 
     <concept concept_id="100017" datatype_id="4" class_id="3" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100017AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100017" concept_id="100017" name="Omeprazole [72241]" locale="en"
+    <concept_name concept_name_id="100017" concept_id="100017" name="Bismuth subsalicylate [72241]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100017BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
     <concept_reference_term concept_reference_term_id="100017" concept_source_id="16" code="72241" creator="1"
@@ -199,7 +188,7 @@
     <!-- Units of Measure (mg) and Procedure (Oral) - members of drug-order convenience sets -->
     <concept concept_id="100020" datatype_id="4" class_id="20" creator="1" is_set="0"
              date_created="2024-01-01 00:00:00.0" retired="false" uuid="100020AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
-    <concept_name concept_name_id="100020" concept_id="100020" name="mg [1513]" locale="en"
+    <concept_name concept_name_id="100020" concept_id="100020" name="Tablet [1513]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100020BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
     <concept_reference_term concept_reference_term_id="100020" concept_source_id="16" code="1513" creator="1"
@@ -210,7 +199,7 @@
                            uuid="100020DD-DDDD-DDDD-DDDD-DDDDDDDDDDDD"/>
 
     <concept concept_id="100021" datatype_id="4" class_id="2" creator="1" is_set="0"
-             date_created="2024-01-01 00:00:00.0" retired="false" uuid="100021AA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"/>
+             date_created="2024-01-01 00:00:00.0" retired="false" uuid="160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
     <concept_name concept_name_id="100021" concept_id="100021" name="Oral [160240]" locale="en"
                   locale_preferred="true" creator="1" date_created="2024-01-01 00:00:00.0"
                   concept_name_type="FULLY_SPECIFIED" voided="false" uuid="100021BB-BBBB-BBBB-BBBB-BBBBBBBBBBBB"/>
@@ -429,28 +418,33 @@
                     uuid="100001EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
 
     <!-- Drug rows for the CIEL drug concepts above so FixtureResolver can bind each drug order. -->
-    <drug drug_id="100010" concept_id="100010" name="Esomeprazole" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100010EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100011" concept_id="100011" name="Hydrochlorothiazide" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100011EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100012" concept_id="100012" name="Amlodipine" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100012EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
+    <drug drug_id="100010" concept_id="100010" name="Esomeprazole 20mg" strength="20mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="ce6b9fe4-6cbc-495e-8744-20a9cb48f1cf"/>
+    <drug drug_id="100011" concept_id="100011" name="Hydrochlorothiazide 50mg" strength="50mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="b0ce9018-f569-4380-a233-97efb9d2a168"/>
+    <drug drug_id="100012" concept_id="100012" name="Amlodipine 5mg" strength="5mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="00a789ff-da44-42b9-b929-3a069d98d3e1"/>
     <drug drug_id="100013" concept_id="100013" name="Metformin" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100013EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100014" concept_id="100014" name="Bismuth subsalicylate" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100014EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100015" concept_id="100015" name="Tetracycline" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100015EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100016" concept_id="100016" name="Metronidazole" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100016EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
-    <drug drug_id="100017" concept_id="100017" name="Omeprazole" combination="false" creator="1"
-          date_created="2024-01-01 00:00:00.0" retired="false" uuid="100017EE-EEEE-EEEE-EEEE-EEEEEEEEEEEE"/>
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="a80acf74-a85c-4fef-8dc4-d763e364663f"/>
+    <drug drug_id="100018" concept_id="100013" name="Metformin 1000mg" strength="1000mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="405bf055-32ff-405c-b041-4e4543f66e99"/>
+    <drug drug_id="100015" concept_id="100015" name="Tetracycline 500mg" strength="500mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="fa34b226-60bf-4597-8047-72e2b5ef549b"/>
+    <drug drug_id="100016" concept_id="100016" name="Metronidazole 250mg" strength="250mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="24de32d2-6d1f-4e53-b047-93e6729228c4"/>
+    <drug drug_id="100017" concept_id="100017" name="Bismuth subsalicylate 300mg" strength="300mg" combination="false" creator="1"
+          date_created="2024-01-01 00:00:00.0" retired="false" uuid="7104f6ed-8793-4b51-8425-5fcb9cf8a59e"/>
 
-    <!-- Standard OpenMRS visit types referenced by the Devan Modi fixture. -->
-    <visit_type visit_type_id="100001" name="Outpatient" description="Outpatient visit"
+    <!-- Admission location referenced by the Devan Modi fixture. Child of location 1, so the root location list does not change. -->
+    <location location_id="100001" name="Inpatient Ward" parent_location="1" address1="" address2="" city_village=""
+              state_province="" postal_code="" country="" creator="1" date_created="2024-01-01 00:00:00.0"
+              retired="false" uuid="ba685651-ed3b-4e63-9b35-78893060758a"/>
+
+    <!-- Refapp visit types referenced by the Devan Modi fixture. -->
+    <visit_type visit_type_id="100001" name="Facility Visit" description="Facility visit"
                 creator="1" date_created="2024-01-01 00:00:00.0" retired="false"
                 uuid="7b0f5697-27e3-40c4-8bae-f4049abfb4ed"/>
-    <visit_type visit_type_id="100002" name="Inpatient" description="Inpatient visit"
+    <visit_type visit_type_id="100002" name="OPD Visit" description="OPD visit"
                 creator="1" date_created="2024-01-01 00:00:00.0" retired="false"
-                uuid="a73edbb9-468f-4a4d-9b9b-1ad34c9fa97d"/>
+                uuid="287463d3-2233-4c69-9851-5841a1f5e109"/>
 </dataset>

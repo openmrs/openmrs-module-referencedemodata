@@ -74,9 +74,9 @@ import static org.openmrs.module.referencedemodata.ReferenceDemoDataConstants.OP
 
 @SkipBaseSetup
 public class ReferenceDemoDataActivatorTest extends BaseModuleWebContextSensitiveTest {
-
+	
 	private static final String DEVAN_PATIENT_UUID = "a1b2c3d4-e5f6-4789-a012-34567890abcd";
-
+	
 	@Autowired
 	UserService userService;
 	
@@ -301,5 +301,5 @@ public class ReferenceDemoDataActivatorTest extends BaseModuleWebContextSensitiv
 		seed++;
 		return mockIdGenerator.getIdentifierForSeed(seed);
 	}
-
+	
 }

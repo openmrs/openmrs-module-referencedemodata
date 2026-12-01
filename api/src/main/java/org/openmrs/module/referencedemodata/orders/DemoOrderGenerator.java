@@ -34,22 +34,22 @@ import static org.openmrs.module.referencedemodata.ReferenceDemoDataUtils.toDate
 import static org.openmrs.module.referencedemodata.ReferenceDemoDataUtils.toLocalDateTime;
 
 public class DemoOrderGenerator {
-
+	
 	private OrderService os = null;
-
+	
 	private OrderType testOrderType = null;
-
+	
 	private OrderType drugOrderType = null;
-
+	
 	private CareSetting careSetting = null;
-
+	
 	private FhirTaskService fhirTaskService = null;
-
+	
 	private final Map<String, OrderFrequency> orderFrequencyByConceptUuid = new HashMap<>();
-
+	
 	public void createDemoTestOrder(Encounter encounter, Concept orderConcept) {
 		OrderType orderType = getTestOrderType();
-
+		
 		TestOrder order = new TestOrder();
 		order.setAction(Order.Action.NEW);
 		order.setUrgency(shouldRandomEventOccur(.8) ? Order.Urgency.ROUTINE : Order.Urgency.STAT);
@@ -59,25 +59,25 @@ public class DemoOrderGenerator {
 		// TODO should care setting be somewhat randomised?
 		order.setCareSetting(getCareSetting());
 		order.setDateActivated(toDate(toLocalDateTime(encounter.getEncounterDatetime())));
-
+		
 		Provider provider = encounter.getActiveEncounterProviders().iterator().next().getProvider();
 		order.setOrderer(provider);
 
 		encounter.addOrder(order);
 		getOrderService().saveOrder(order, null);
-
+		
 		Reference reference = new Reference();
 		reference.setReference(order.getUuid());
 		reference.setType(FhirConstants.SERVICE_REQUEST);
-
+		
 		Task orderTask = new Task();
 		orderTask.setIntent(Task.TaskIntent.ORDER);
 		orderTask.setStatus(Task.TaskStatus.COMPLETED);
 		orderTask.addBasedOn(reference);
-
+		
 		getTaskTranslator().create(orderTask);
 	}
-
+	
 	public DrugOrder createDatedDrugOrder(Encounter encounter, DrugOrderDescriptor spec) {
 		DrugOrder order = new DrugOrder();
 		order.setAction(Order.Action.NEW);
@@ -110,15 +110,15 @@ public class DemoOrderGenerator {
 		if (spec.getIndication() != null) {
 			order.setOrderReason(spec.getIndication());
 		}
-
+		
 		Provider provider = encounter.getActiveEncounterProviders().iterator().next().getProvider();
 		order.setOrderer(provider);
-
+		
 		encounter.addOrder(order);
 		getOrderService().saveOrder(order, null);
 		return order;
 	}
-
+	
 	private OrderFrequency resolveOrderFrequency(Concept frequencyConcept) {
 		String key = frequencyConcept.getUuid();
 		OrderFrequency cached = orderFrequencyByConceptUuid.get(key);
@@ -134,44 +134,44 @@ public class DemoOrderGenerator {
 		orderFrequencyByConceptUuid.put(key, frequency);
 		return frequency;
 	}
-
+	
 	protected CareSetting getCareSetting() {
 		if (careSetting == null) {
 			careSetting = getOrderService().getCareSettingByName("Outpatient");
 		}
-
+		
 		return careSetting;
 	}
-
+	
 	protected OrderType getTestOrderType() {
 		if (testOrderType == null) {
 			testOrderType = getOrderService().getOrderTypeByUuid(OrderType.TEST_ORDER_TYPE_UUID);
 		}
-
+		
 		return testOrderType;
 	}
-
+	
 	protected OrderType getDrugOrderType() {
 		if (drugOrderType == null) {
 			drugOrderType = getOrderService().getOrderTypeByUuid(OrderType.DRUG_ORDER_TYPE_UUID);
 		}
-
+		
 		return drugOrderType;
 	}
-
+	
 	protected OrderService getOrderService() {
 		if (os == null) {
 			os = Context.getOrderService();
 		}
-
+		
 		return os;
 	}
-
+	
 	protected FhirTaskService getTaskTranslator() {
 		if (fhirTaskService == null) {
 			fhirTaskService = Context.getRegisteredComponents(FhirTaskService.class).get(0);
 		}
-
+		
 		return fhirTaskService;
 	}
 }

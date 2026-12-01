@@ -3,7 +3,7 @@
   "demographics": { "givenName": "T", "familyName": "M", "gender": "M", "ageYearsAgo": 30 },
   "conditions": [],
   "visits": [ {
-    "type": "Outpatient",
+    "type": "OPD Visit",
     "location": "Outpatient Clinic",
     "start": { "daysAgo": 10 },
     "stop":  { "daysAgo": 10 },

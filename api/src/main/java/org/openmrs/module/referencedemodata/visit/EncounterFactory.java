@@ -30,13 +30,13 @@ import org.openmrs.api.context.Context;
  * (random demo data) and the fixture-driven applier.
  */
 public class EncounterFactory {
-
+	
 	private final Map<String, EncounterType> encounterTypeCache = new HashMap<>();
-
+	
 	private EncounterRole clinicianRole;
-
+	
 	private Form visitNoteForm;
-
+	
 	public Encounter createEncounter(String typeName, Patient patient, Date date, Location location, Provider provider) {
 		Encounter encounter = new Encounter();
 		encounter.setEncounterDatetime(date);
@@ -48,7 +48,7 @@ public class EncounterFactory {
 		}
 		return encounter;
 	}
-
+	
 	public EncounterType ensureEncounterType(String name) {
 		EncounterType cached = encounterTypeCache.get(name);
 		if (cached != null) {
@@ -65,7 +65,7 @@ public class EncounterFactory {
 		encounterTypeCache.put(name, t);
 		return t;
 	}
-
+	
 	public EncounterRole getClinicianRole() {
 		if (clinicianRole == null) {
 			clinicianRole = Context.getEncounterService().getEncounterRoleByName("Clinician");
@@ -75,7 +75,7 @@ public class EncounterFactory {
 		}
 		return clinicianRole;
 	}
-
+	
 	public Form getVisitNoteForm() {
 		if (visitNoteForm == null) {
 			visitNoteForm = Context.getFormService().getForm("Visit Note");

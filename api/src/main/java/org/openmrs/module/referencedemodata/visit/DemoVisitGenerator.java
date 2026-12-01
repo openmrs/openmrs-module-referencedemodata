@@ -95,15 +95,15 @@ public class DemoVisitGenerator {
 	private final DemoDiagnosisGenerator diagnosisGenerator;
 	
 	private FormService fs = null;
-
+	
 	private EncounterService es = null;
-
+	
 	private VisitService vs = null;
-
+	
 	private final EncounterFactory encounterFactory = new EncounterFactory();
-
+	
 	private Form covidForm = null;
-
+	
 	private Location outpatientClinicLocation = null;
 	
 	private Location inpatientWardLocation = null;
@@ -146,21 +146,21 @@ public class DemoVisitGenerator {
 					.plusDays(randomBetween(1, 365))
 					.plusMinutes(randomBetween(0, 24 * 60 - 1));
 		}
-
+		
 		LocalDateTime now = LocalDateTime.now();
 		if (visitStart.isAfter(LocalDateTime.now())) {
 			visitStart = now.minusMinutes(randomBetween(5 * 60, 24 * 60));
 		}
-
+		
 		if (patientAge <= 5) {
 			shortVisit = true;
 		}
-
+		
 		// just in case the start is today, back it up a few days.
 		if (!shortVisit && LocalDate.now().minusDays(ADMISSION_DAYS_MAX + 1).isBefore(visitStart.toLocalDate())) {
 			visitStart = visitStart.minusDays(ADMISSION_DAYS_MAX + 1);
 		}
-
+		
 		// Final guard: any of the above clamps can pull visitStart back before the prior visit's
 		// stop, which trips the OverlapsAnotherVisit validator.
 		if (lastVisit != null && lastVisit.getStopDatetime() != null) {
@@ -413,11 +413,11 @@ public class DemoVisitGenerator {
 			Provider provider) {
 		return encounterFactory.createEncounter(encounterType, patient, encounterTime, location, provider);
 	}
-
+	
 	protected EncounterRole getClinicianRole() {
 		return encounterFactory.getClinicianRole();
 	}
-
+	
 	protected Form getVisitNoteForm() {
 		return encounterFactory.getVisitNoteForm();
 	}

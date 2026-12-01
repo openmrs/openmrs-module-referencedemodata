@@ -34,13 +34,13 @@ import static org.openmrs.module.referencedemodata.patient.DemoPersonGenerator.p
 
 @Slf4j
 public class DemoPatientGenerator {
-
+	
 	private final IdentifierSourceService iss;
-
+	
 	public DemoPatientGenerator(IdentifierSourceService iss) {
 		this.iss = iss;
 	}
-
+	
 	/**
 	 * Main entry point to create patients. Creates the specified number of patients and returns the
 	 * created {@link Patient} entities in creation order.
@@ -50,10 +50,10 @@ public class DemoPatientGenerator {
 	 */
 	public List<Patient> createDemoPatients(int patientCount) {
 		List<Patient> patients = new ArrayList<>(patientCount);
-
+		
 		PatientService ps = Context.getPatientService();
 		Location rootLocation = Randomizer.randomListEntry(Context.getLocationService().getRootLocations(false));
-
+		
 		for (int i = 0; i < patientCount; i++) {
 			Patient patient = createDemoPatient(ps, rootLocation);
 			log.info("created demo patient: {} {} {} age: {}",
@@ -61,10 +61,10 @@ public class DemoPatientGenerator {
 							patient.getAge() });
 			patients.add(patient);
 		}
-
+		
 		return patients;
 	}
-
+	
 	/**
 	 * Builds an unsaved {@link Patient} skeleton with the given UUID (if non-blank), an OpenMRS
 	 * identifier generated from the {@link IdentifierSourceService} attached at {@code location},
@@ -81,7 +81,7 @@ public class DemoPatientGenerator {
 			throw new APIException("Could not find identifier type " + OPENMRS_ID_NAME);
 		}
 		PersonAttributeType personAttributeType = ensureDemoPatientAttributeType();
-
+		
 		Patient patient = new Patient();
 		if (StringUtils.isNotBlank(patientUuid)) {
 			patient.setUuid(patientUuid);
@@ -101,13 +101,13 @@ public class DemoPatientGenerator {
 
 		return patient;
 	}
-
+	
 	private Patient createDemoPatient(PatientService ps, Location location) {
 		Patient patient = createPatientShell(null, location);
 		populatePerson(patient);
 		return ps.savePatient(patient);
 	}
-
+	
 	private PersonAttributeType ensureDemoPatientAttributeType() {
 		PersonService personService = Context.getPersonService();
 		PersonAttributeType personAttributeType = personService.getPersonAttributeTypeByName(DEMO_PATIENT_ATTR);

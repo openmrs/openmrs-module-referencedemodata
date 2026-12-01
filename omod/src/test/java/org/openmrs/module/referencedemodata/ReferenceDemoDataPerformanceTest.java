@@ -167,9 +167,9 @@ public class ReferenceDemoDataPerformanceTest extends BaseModuleWebContextSensit
 		List<Patient> patients = patientGenerator.createDemoPatients(patientCount);
 		Context.flushSession();
 		long patientTime = System.currentTimeMillis() - startTime;
-
+		
 		assertThat("Expected all patients to be created", patients.size(), greaterThan(0));
-
+		
 		System.out.println();
 		System.out.println("========================================");
 		System.out.println("  Patient Creation Performance");

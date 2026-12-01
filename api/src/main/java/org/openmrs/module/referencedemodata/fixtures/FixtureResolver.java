@@ -35,9 +35,9 @@ import static org.openmrs.module.referencedemodata.ReferenceDemoDataUtils.toDate
 class FixtureResolver {
 	
 	private final DemoDataConceptCache conceptCache;
-
+	
 	private final Map<String, Optional<Drug>> drugByConceptUuidCache = new HashMap<>();
-
+	
 	FixtureResolver(DemoDataConceptCache conceptCache) {
 		this.conceptCache = conceptCache;
 	}
@@ -48,7 +48,7 @@ class FixtureResolver {
 				resolveDateOffset(entry.path("onset")),
 				parseClinicalStatus(entry.path("status").asText(null))));
 	}
-
+	
 	private <T> List<T> resolveArray(JsonNode node, String label, Function<JsonNode, T> mapper) {
 		List<T> resolved = new ArrayList<>();
 		if (node == null || node.isMissingNode() || node.isNull()) {
@@ -93,7 +93,7 @@ class FixtureResolver {
 		int monthsAgo = requireIntField(offsetNode, "monthsAgo");
 		int weeksAgo = requireIntField(offsetNode, "weeksAgo");
 		int daysAgo = requireIntField(offsetNode, "daysAgo");
-
+		
 		LocalDate resolved = LocalDate.now()
 				.minusYears(yearsAgo)
 				.minusMonths(monthsAgo)
@@ -101,7 +101,7 @@ class FixtureResolver {
 				.minusDays(daysAgo);
 		return toDate(resolved);
 	}
-
+	
 	private int requireIntField(JsonNode parent, String fieldName) {
 		if (!parent.has(fieldName)) {
 			return 0;
@@ -190,11 +190,16 @@ class FixtureResolver {
 	}
 	
 	private List<ResolvedNumericObs> resolveLabs(JsonNode node) {
-		return resolveArray(node, "labs", entry -> new ResolvedNumericObs(
-				resolveConcept(entry.path("concept").asText(null)).getUuid(),
-				entry.path("value").asDouble()));
+		return resolveArray(node, "labs", entry -> {
+			JsonNode valueNode = entry.path("value");
+			if (!valueNode.isNumber()) {
+				throw new APIException("Fixture lab 'value' must be numeric, got: " + valueNode);
+			}
+			return new ResolvedNumericObs(resolveConcept(entry.path("concept").asText(null)).getUuid(),
+					valueNode.asDouble());
+		});
 	}
-
+	
 	private List<ResolvedDiagnosis> resolveDiagnoses(JsonNode node) {
 		return resolveArray(node, "diagnoses", entry -> new ResolvedDiagnosis(
 				resolveConcept(entry.path("concept").asText(null)),
@@ -209,7 +214,7 @@ class FixtureResolver {
 	private List<DrugOrderDescriptor> resolveDrugOrders(JsonNode node, Date encounterDate) {
 		return resolveArray(node, "drugOrders", entry -> resolveDrugOrder(entry, encounterDate));
 	}
-
+	
 	private DrugOrderDescriptor resolveDrugOrder(JsonNode entry, Date encounterDate) {
 		Concept drugConcept = resolveConcept(entry.path("drug").asText(null));
 		Concept doseUnits = resolveConcept(entry.path("doseUnits").asText(null));
@@ -232,15 +237,15 @@ class FixtureResolver {
 		if (!autoExpireNode.isMissingNode() && !autoExpireNode.isNull()) {
 			autoExpire = resolveDateOffset(autoExpireNode);
 		}
-
-		Drug drug = firstDrugForConcept(drugConcept);
+		
+		Drug drug = resolveDrug(entry.path("drugUuid").asText(null), drugConcept);
 		String drugName = entry.path("drugName").asText(null);
 		if (drug == null && StringUtils.isBlank(drugName)) {
 			throw new APIException("Fixture drug order references concept '" + drugConcept.getUuid()
 					+ "' (" + drugConcept.getName() + ") but no Drug row exists; "
 					+ "either seed a Drug for this concept or set 'drugName' in the fixture");
 		}
-
+		
 		return new DrugOrderDescriptor()
 				.setDrugConcept(drugConcept)
 				.setDrug(drug)
@@ -253,7 +258,28 @@ class FixtureResolver {
 				.setStartDate(start)
 				.setAutoExpireDate(autoExpire);
 	}
-
+	
+	/**
+	 * Resolves the Drug row for a fixture drug order. A {@code drugUuid} picks a specific row, for
+	 * example one with the right strength. If that row is missing, the first Drug for the concept is
+	 * used, so a changed drug list does not stop the whole fixture.
+	 */
+	private Drug resolveDrug(String drugUuid, Concept drugConcept) {
+		if (StringUtils.isNotBlank(drugUuid)) {
+			Drug drug = Context.getConceptService().getDrugByUuid(drugUuid);
+			if (drug != null) {
+				if (!drugConcept.equals(drug.getConcept())) {
+					throw new APIException("Fixture drug order 'drugUuid' " + drugUuid + " (" + drug.getName()
+							+ ") does not belong to concept '" + drugConcept.getUuid() + "'");
+				}
+				return drug;
+			}
+			log.warn("Fixture Drug '{}' not found; using the first Drug for concept '{}'", drugUuid,
+					drugConcept.getUuid());
+		}
+		return firstDrugForConcept(drugConcept);
+	}
+	
 	private Drug firstDrugForConcept(Concept drugConcept) {
 		return drugByConceptUuidCache.computeIfAbsent(drugConcept.getUuid(), key -> {
 			List<Drug> drugs = Context.getConceptService().getDrugsByConcept(drugConcept);

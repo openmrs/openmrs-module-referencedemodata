@@ -29,7 +29,7 @@ public final class DrugOrderDescriptor {
 	private Concept route;
 	
 	private Concept frequencyConcept;
-
+	
 	private Concept indication;
 	
 	private Date startDate;
@@ -93,7 +93,7 @@ public final class DrugOrderDescriptor {
 	public Concept getFrequencyConcept() {
 		return frequencyConcept;
 	}
-
+	
 	public DrugOrderDescriptor setFrequencyConcept(Concept frequencyConcept) {
 		this.frequencyConcept = frequencyConcept;
 		return this;

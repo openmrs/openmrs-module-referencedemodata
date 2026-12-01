@@ -23,22 +23,22 @@ public class DemoProviderGenerator {
 	private ProviderService providerService = null;
 	
 	private Provider doctor = null;
-
+	
 	private Provider nurse = null;
-
+	
 	private List<Provider> labTechs = null;
-
+	
 	public Provider getRandomClinician() {
 		return shouldRandomEventOccur(.3) ? getDoctor() : getNurse();
 	}
-
+	
 	public Provider getDoctor() {
 		if (doctor == null) {
 			doctor = getProviderService().getProviderByIdentifier("doctor");
 		}
 		return doctor;
 	}
-
+		
 	public Provider getNurse() {
 		if (nurse == null) {
 			nurse = getProviderService().getProviderByIdentifier("nurse");

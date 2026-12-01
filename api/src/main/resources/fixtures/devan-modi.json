@@ -10,7 +10,7 @@
     {
       "start": { "yearsAgo": 5 },
       "stop": { "yearsAgo": 5 },
-      "type": "Outpatient",
+      "type": "OPD Visit",
       "location": "Outpatient Clinic",
       "encounters": [
         {
@@ -22,12 +22,12 @@
             { "concept": "CIEL:142473", "primary": true }
           ],
           "vitals": {
-            "systolicBp": 130,
-            "diastolicBp": 68,
-            "heartRate": 82,
-            "respiratoryRate": 14,
+            "systolicBp": 140,
+            "diastolicBp": 85,
+            "heartRate": 70,
+            "respiratoryRate": 16,
             "oxygenSaturation": 99,
-            "temperatureC": 37.8
+            "temperatureC": 37.0
           },
           "bmi": { "weightKg": 81, "heightCm": 177 },
           "labs": [
@@ -41,9 +41,10 @@
           "drugOrders": [
             {
               "drug": "CIEL:79651",
-              "doseValue": 500,
+              "drugUuid": "a80acf74-a85c-4fef-8dc4-d763e364663f",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160862",
               "indication": "CIEL:142473",
               "autoExpire": { "daysAgo": 30 }
@@ -55,7 +56,7 @@
     {
       "start": { "yearsAgo": 3 },
       "stop": { "yearsAgo": 3 },
-      "type": "Outpatient",
+      "type": "OPD Visit",
       "location": "Outpatient Clinic",
       "encounters": [
         {
@@ -72,7 +73,7 @@
             "heartRate": 80,
             "respiratoryRate": 16,
             "oxygenSaturation": 98,
-            "temperatureC": 38.2
+            "temperatureC": 37.0
           },
           "bmi": { "weightKg": 81.5, "heightCm": 177 },
           "labs": [
@@ -89,9 +90,10 @@
           "drugOrders": [
             {
               "drug": "CIEL:71137",
-              "doseValue": 5,
+              "drugUuid": "00a789ff-da44-42b9-b929-3a069d98d3e1",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160862",
               "indication": "CIEL:117399",
               "autoExpire": { "daysAgo": 30 }
@@ -103,7 +105,7 @@
     {
       "start": { "yearsAgo": 2, "monthsAgo": 11 },
       "stop": { "yearsAgo": 2, "monthsAgo": 11 },
-      "type": "Outpatient",
+      "type": "OPD Visit",
       "location": "Outpatient Clinic",
       "encounters": [
         {
@@ -124,8 +126,8 @@
     {
       "start": { "daysAgo": 30 },
       "stop": { "daysAgo": 28 },
-      "type": "Inpatient",
-      "location": "Memorial Hospital",
+      "type": "Facility Visit",
+      "location": "Inpatient Ward",
       "encounters": [
         {
           "type": "Admission",
@@ -172,9 +174,10 @@
           "drugOrders": [
             {
               "drug": "CIEL:72241",
-              "doseValue": 300,
+              "drugUuid": "7104f6ed-8793-4b51-8425-5fcb9cf8a59e",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160870",
               "indication": "CIEL:139041",
               "start": { "daysAgo": 29 },
@@ -182,9 +185,10 @@
             },
             {
               "drug": "CIEL:84893",
-              "doseValue": 500,
+              "drugUuid": "fa34b226-60bf-4597-8047-72e2b5ef549b",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160870",
               "indication": "CIEL:139041",
               "start": { "daysAgo": 29 },
@@ -192,9 +196,10 @@
             },
             {
               "drug": "CIEL:79782",
-              "doseValue": 250,
+              "drugUuid": "24de32d2-6d1f-4e53-b047-93e6729228c4",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160870",
               "indication": "CIEL:139041",
               "start": { "daysAgo": 29 },
@@ -224,36 +229,40 @@
           "drugOrders": [
             {
               "drug": "CIEL:75875",
-              "doseValue": 20,
+              "drugUuid": "ce6b9fe4-6cbc-495e-8744-20a9cb48f1cf",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160858",
               "indication": "CIEL:114262",
               "start": { "daysAgo": 28 }
             },
             {
               "drug": "CIEL:77696",
-              "doseValue": 50,
+              "drugUuid": "b0ce9018-f569-4380-a233-97efb9d2a168",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160862",
               "indication": "CIEL:117399",
               "start": { "daysAgo": 28 }
             },
             {
               "drug": "CIEL:71137",
-              "doseValue": 5,
+              "drugUuid": "00a789ff-da44-42b9-b929-3a069d98d3e1",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160862",
               "indication": "CIEL:117399",
               "start": { "daysAgo": 28 }
             },
             {
               "drug": "CIEL:79651",
-              "doseValue": 1000,
+              "drugUuid": "405bf055-32ff-405c-b041-4e4543f66e99",
+              "doseValue": 1,
               "doseUnits": "CIEL:1513",
-              "route": "CIEL:160240",
+              "route": "160240AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "frequency": "CIEL:160858",
               "indication": "CIEL:142473",
               "start": { "daysAgo": 28 }
@@ -265,7 +274,7 @@
     {
       "start": {},
       "stop": {},
-      "type": "Outpatient",
+      "type": "OPD Visit",
       "location": "Outpatient Clinic",
       "encounters": [
         {

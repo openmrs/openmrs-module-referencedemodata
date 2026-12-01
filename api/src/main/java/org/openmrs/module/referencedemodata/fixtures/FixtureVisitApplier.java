@@ -35,26 +35,26 @@ import org.openmrs.module.referencedemodata.visit.EncounterFactory;
 
 @Slf4j
 class FixtureVisitApplier {
-
+	
 	static final String ENC_VISIT_NOTE = "Visit Note";
-
+	
 	static final String ENC_PROCEDURE_NOTE = "Procedure Note";
-
+	
 	static final String ENC_DISCHARGE_SUMMARY = "Discharge Summary";
-
+	
 	static final String ENC_ADMISSION = "Admission";
-
+	
 	static final String ENC_VITALS = "Vitals";
-
+	
 	private final DemoObsGenerator obsGenerator;
 	private final DemoOrderGenerator orderGenerator;
 	private final DemoDiagnosisGenerator diagnosisGenerator;
 	private final DemoProviderGenerator providerGenerator;
 	private final EncounterFactory encounterFactory = new EncounterFactory();
-
+	
 	private Map<String, VisitType> visitTypeCache;
 	private final Map<String, Location> locationCache = new HashMap<>();
-
+	
 	FixtureVisitApplier(DemoObsGenerator obsGenerator, DemoOrderGenerator orderGenerator,
 			DemoDiagnosisGenerator diagnosisGenerator, DemoProviderGenerator providerGenerator) {
 		this.obsGenerator = obsGenerator;
@@ -62,17 +62,17 @@ class FixtureVisitApplier {
 		this.diagnosisGenerator = diagnosisGenerator;
 		this.providerGenerator = providerGenerator;
 	}
-
+	
 	void apply(Patient patient, List<ResolvedVisit> visits) {
 		EncounterService encounterService = Context.getEncounterService();
 		for (ResolvedVisit rv : visits) {
 			VisitType visitType = lookupVisitType(rv.typeName);
 			Location location = resolveLocation(rv.locationName);
-
+			
 			Visit visit = new Visit(patient, visitType, rv.startDate);
 			visit.setStopDatetime(rv.stopDate);
 			visit.setLocation(location);
-
+			
 			for (ResolvedEncounter re : rv.encounters) {
 				Encounter encounter = encounterFactory.createEncounter(re.typeName, patient, re.date, location,
 						resolveProvider(re.providerRole));
@@ -83,11 +83,11 @@ class FixtureVisitApplier {
 				encounterService.saveEncounter(encounter);
 				applyEncounterPayload(patient, encounter, re, location);
 			}
-
+			
 			Context.getVisitService().saveVisit(visit);
 		}
 	}
-
+	
 	private VisitType lookupVisitType(String name) {
 		if (visitTypeCache == null) {
 			visitTypeCache = new HashMap<>();
@@ -110,19 +110,19 @@ class FixtureVisitApplier {
 				name, fallback.getName());
 		return fallback;
 	}
-
+	
 	private Location resolveLocation(String name) {
 		String key = name != null ? name : "__default__";
 		Location cached = locationCache.get(key);
 		if (cached != null) return cached;
-
+		
 		Location resolved = lookupLocation(name);
 		if (resolved != null) {
 			locationCache.put(key, resolved);
 		}
 		return resolved;
 	}
-
+	
 	private Location lookupLocation(String name) {
 		if (name != null) {
 			Location loc = Context.getLocationService().getLocation(name);
@@ -143,7 +143,7 @@ class FixtureVisitApplier {
 		}
 		return Randomizer.randomListEntry(roots);
 	}
-
+	
 	private Provider resolveProvider(String role) {
 		boolean wantNurse = "nurse".equalsIgnoreCase(role);
 		Provider provider = wantNurse ? providerGenerator.getNurse() : providerGenerator.getDoctor();
@@ -153,7 +153,7 @@ class FixtureVisitApplier {
 		}
 		return provider;
 	}
-
+	
 	private void applyEncounterPayload(Patient patient, Encounter encounter, ResolvedEncounter re,
 			Location location) {
 		if (re.vitals != null) {
@@ -175,7 +175,7 @@ class FixtureVisitApplier {
 			applyDiagnoses(patient, encounter, re.diagnoses);
 		}
 	}
-
+	
 	private void applyVitals(Patient patient, Encounter encounter, ResolvedVitals v, Location location) {
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_SYSTOLIC_BP_UUID, v.systolicBp);
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_DIASTOLIC_BP_UUID, v.diastolicBp);
@@ -184,36 +184,36 @@ class FixtureVisitApplier {
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_RESPIRATORY_RATE_UUID, v.respiratoryRate);
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_OXYGEN_SATURATION_UUID, v.oxygenSaturation);
 	}
-
+	
 	private void applyBmi(Patient patient, Encounter encounter, ResolvedBmi b, Location location) {
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_WEIGHT_KG_UUID, b.weightKg);
 		emitNumericObs(patient, encounter, location, ReferenceDemoDataConstants.VITAL_HEIGHT_CM_UUID, b.heightCm);
 	}
-
+	
 	private void applyLabs(Patient patient, Encounter encounter, List<ResolvedNumericObs> labs, Location location) {
 		for (ResolvedNumericObs lab : labs) {
 			emitNumericObs(patient, encounter, location, lab.conceptUuid, lab.value);
 		}
 	}
-
+	
 	private void emitNumericObs(Patient patient, Encounter encounter, Location location,
 			String conceptRef, Number value) {
 		if (value == null) return;
 		obsGenerator.createNumericObs(conceptRef, value, patient, encounter,
 				encounter.getEncounterDatetime(), location);
 	}
-
+	
 	private void applyDrugOrders(Encounter encounter, List<DrugOrderDescriptor> orders) {
 		for (DrugOrderDescriptor spec : orders) {
 			orderGenerator.createDatedDrugOrder(encounter, spec);
 		}
 	}
-
+	
 	private void applyNote(Patient patient, Encounter encounter, String text, Location location) {
 		obsGenerator.createTextObs(ReferenceDemoDataConstants.VISIT_NOTE_TEXT_CONCEPT_REF, text, patient, encounter,
 				encounter.getEncounterDatetime(), location);
 	}
-
+	
 	private void applyDiagnoses(Patient patient, Encounter encounter, List<ResolvedDiagnosis> diagnoses) {
 		for (ResolvedDiagnosis d : diagnoses) {
 			diagnosisGenerator.createDiagnosis(d.primary, patient, encounter, d.concept);
