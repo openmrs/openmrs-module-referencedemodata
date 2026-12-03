@@ -9,6 +9,8 @@
  */
 package org.openmrs.module.referencedemodata.diagnosis;
 
+import org.openmrs.CodedOrFreeText;
+import org.openmrs.Concept;
 import org.openmrs.Condition;
 import org.openmrs.ConditionVerificationStatus;
 import org.openmrs.Diagnosis;
@@ -46,6 +48,19 @@ public class DemoDiagnosisGenerator {
 		diagnosis.setCertainty(primary ? ConditionVerificationStatus.PROVISIONAL : ConditionVerificationStatus.CONFIRMED);
 		diagnosis.setPatient(patient);
 		diagnosis.setRank(randomBetween(1, 2));
+		diagnosis.setDateCreated(encounter.getEncounterDatetime());
+		
+		getDiagnosisService().save(diagnosis);
+	}
+	
+	public void createDiagnosis(boolean primary, Patient patient, Encounter encounter, Concept diagnosisConcept) {
+		// No backing Condition: the fixture's condition list already holds the patient's conditions.
+		Diagnosis diagnosis = new Diagnosis();
+		diagnosis.setDiagnosis(new CodedOrFreeText(diagnosisConcept, null, null));
+		diagnosis.setEncounter(encounter);
+		diagnosis.setCertainty(primary ? ConditionVerificationStatus.PROVISIONAL : ConditionVerificationStatus.CONFIRMED);
+		diagnosis.setPatient(patient);
+		diagnosis.setRank(primary ? 1 : 2);
 		diagnosis.setDateCreated(encounter.getEncounterDatetime());
 		
 		getDiagnosisService().save(diagnosis);
